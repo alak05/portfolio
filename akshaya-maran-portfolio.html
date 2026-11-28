@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akshaya Maran – Senior Technical Support Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F6F1; --surface:#FFFFFF; --ink:#16213A; --muted:#55607A; --line:#D9DED3;
+  --accent:#1F7A5C; --accent-soft:#DDEFE6; --warn:#B5651D;
+  --head:'Bricolage Grotesque','Trebuchet MS',sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1626; --surface:#17203A; --ink:#E8ECF5; --muted:#9AA6C0; --line:#2A3556;
+    --accent:#5CD0A1; --accent-soft:#17382E; --warn:#E8A15C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1626; --surface:#17203A; --ink:#E8ECF5; --muted:#9AA6C0; --line:#2A3556;
+  --accent:#5CD0A1; --accent-soft:#17382E; --warn:#E8A15C; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-weight:500}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;letter-spacing:-.025em}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:700;letter-spacing:-.015em;margin-bottom:28px}
+h3{font-size:1.25rem;font-weight:700}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;padding:48px 0 64px}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;font-weight:500;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+/* ticket */
+.ticket{background:var(--surface);border:1.5px solid var(--ink);border-radius:14px;padding:22px;font-size:.95rem;position:relative}
+.ticket .row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ticket .row:last-of-type{border-bottom:0}
+.ticket .k{color:var(--muted)}
+.ticket .v{font-weight:500;text-align:right}
+.status{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:2px 12px;border-radius:99px;font-weight:500}
+.ticket .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ticket .id{font-family:var(--head);font-weight:700;font-size:1.05rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about p{margin:0 0 16px;max-width:34em}
+.stats{display:grid;gap:14px;align-content:start}
+.stat{display:flex;gap:16px;align-items:baseline;border-left:4px solid var(--accent);padding-left:16px}
+.stat b{font-family:var(--head);font-size:2rem;min-width:3.2ch}
+.stat span{color:var(--muted)}
+/* timeline */
+.job{display:grid;grid-template-columns:170px 1fr;gap:28px;padding-bottom:36px}
+.job .when{color:var(--muted);font-size:.95rem}
+.job .when strong{display:block;color:var(--ink);font-weight:500}
+.job ul{margin:12px 0 0;padding-left:20px}
+.job li{margin-bottom:8px;max-width:46em}
+.role{color:var(--accent);font-weight:500;margin:4px 0 0}
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.proj p{color:var(--muted);font-size:.95rem;margin:12px 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.tags li{font-size:.82rem;background:var(--accent-soft);color:var(--accent);padding:2px 10px;border-radius:6px}
+.skillgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px}
+.skillgrid h3{font-size:1.05rem;margin-bottom:10px}
+.certs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.certs li{padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.contact p{max-width:34em;color:var(--muted)}
+.contact .mail{font-family:var(--head);font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700;word-break:break-all}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:780px){
+  .hero,.about,.projects,.skillgrid{grid-template-columns:1fr}
+  .job{grid-template-columns:1fr;gap:6px}
+  nav .links{gap:14px;font-size:.92rem}
+}
+@media (prefers-reduced-motion: no-preference){
+  .ticket .status{animation:pop .7s .4s both}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Main">
+  <span style="font-family:var(--head);font-weight:700">Akshaya Maran</span>
+  <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>I resolve technical problems and turn them into AI-driven workflows.</h1>
+    <p class="lead">Senior Technical Support Engineer in Chennai with 4+ years of experience in SaaS support, workflow automation and GenAI adoption across global teams.</p>
+    <div class="btns">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn" href="#experience">See my work</a>
+    </div>
+  </div>
+  <aside class="ticket" aria-label="Profile summary shown as a support ticket">
+    <div class="top"><span class="id">Ticket: Akshaya Maran</span><span class="status">Resolved</span></div>
+    <div class="row"><span class="k">Role</span><span class="v">Senior Technical Support Engineer</span></div>
+    <div class="row"><span class="k">Company</span><span class="v">Wingify</span></div>
+    <div class="row"><span class="k">CSAT, last 6 months</span><span class="v">100%</span></div>
+    <div class="row"><span class="k">Focus</span><span class="v">AI support bot, CRO, CRM, APIs</span></div>
+  </aside>
+</header>
+
+<section id="about">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I find high-return automation opportunities, redesign support workflows around AI, and set up feedback loops between business teams and GenAI engineering.</p>
+      <p>I explain complex technical behavior in terms of business value, build reusable playbooks and templates, and help teams adopt new tools while keeping governance and SLAs intact.</p>
+      <p>I trained in Electrical &amp; Electronics Engineering at Anna University and grew up in Sharjah, UAE.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4+</b><span>years in technical support for SaaS products</span></div>
+      <div class="stat"><b>100%</b><span>average CSAT over the last 6 months</span></div>
+      <div class="stat"><b>6</b><span>cloud and AI certifications</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <article class="job">
+    <div class="when"><strong>May 2024 – Present</strong>Wingify Software</div>
+    <div>
+      <h3>Technical Support Engineer</h3>
+      <p class="role">Conversion rate optimization software</p>
+      <ul>
+        <li>Lead optimization of the AI Support Bot and Debugger: labeled training documentation, debugger workflows, testing and fine-tuning, in step with GenAI and Engineering teams.</li>
+        <li>Improve the bot by finding workflow gaps and ticket friction, and proposing data-driven fixes from response quality reviews, feedback and model metrics.</li>
+        <li>Drive technical deployments and Wingz AI adoption with Customer Success and Account Managers, aligning configurations with customer KPIs.</li>
+        <li>Reproduce and troubleshoot issues across A/B testing, analytics, APIs, client-side, server-side and mobile SDKs.</li>
+        <li>Handle weekend and holiday on-call, managing urgent escalations while meeting SLAs with a globally distributed team.</li>
+      </ul>
+    </div>
+  </article>
+  <article class="job">
+    <div class="when"><strong>Sep 2021 – Jan 2024</strong>Ulgebra</div>
+    <div>
+      <h3>Technical Support Engineer</h3>
+      <p class="role">API integrations for SaaS products and CRMs</p>
+      <ul>
+        <li>Managed the full lifecycle of multiple apps in SaaS marketplaces, from preparation and submission to approval and publication.</li>
+        <li>Built Google Sites knowledge bases, demos, video tutorials and API documentation that cut support dependency for non-technical users.</li>
+        <li>Acted as the primary technical contact across tickets, WhatsApp, chat, phone, video and remote sessions.</li>
+        <li>Resolved issues through root-cause analysis, log review and API diagnostics in Postman.</li>
+        <li>Audited tickets and streamlined onboarding for new hires, which improved triage and response times.</li>
+        <li>Worked with Twilio, webhooks, Zendesk, Salesforce and CPaaS &amp; CRM tools.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <article class="proj">
+      <h3>RAG chatbot on Amazon Bedrock</h3>
+      <p>A responsive chat interface that answers questions from a knowledge base in S3. It is deployed on AWS Amplify and uses Titan Text G1 Premier through API Gateway and Lambda.</p>
+      <ul class="tags"><li>Bedrock</li><li>S3</li><li>Lambda</li><li>API Gateway</li><li>Amplify</li></ul>
+    </article>
+    <article class="proj">
+      <h3>Restaurant discovery website</h3>
+      <p>Detects the visitor’s location with Google Maps, lists nearby restaurants by category through Google Places, and sends contact-form inquiries by email using Amazon SES.</p>
+      <ul class="tags"><li>Google Maps</li><li>Places API</li><li>SES</li><li>Lambda</li><li>S3</li></ul>
+    </article>
+    <article class="proj">
+      <h3>Messaging application</h3>
+      <p>A chat app with Firebase Authentication and Hosting, conversations in the Realtime Database, media in Firestore, and Cloud Functions behind the features.</p>
+      <ul class="tags"><li>Firebase</li><li>Realtime DB</li><li>Firestore</li><li>Cloud Functions</li></ul>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills and certifications</h2>
+  <div class="skillgrid">
+    <div><h3>Support and troubleshooting</h3>
+      <ul class="tags"><li>Root-cause analysis</li><li>Ticketing systems</li><li>Remote support tools</li><li>Technical documentation</li><li>SLA and escalation handling</li><li>Networking and OS fundamentals</li></ul></div>
+    <div><h3>AI and automation</h3>
+      <ul class="tags"><li>AI and machine learning</li><li>Claude API</li><li>Amazon Bedrock</li><li>Webhook workflows</li></ul></div>
+    <div><h3>Development</h3>
+      <ul class="tags"><li>HTML, CSS</li><li>JavaScript, Node.js</li><li>Python</li><li>SQL and NoSQL</li><li>Web APIs, Postman</li><li>SSO and OAuth</li><li>Git and GitHub</li><li>DevOps</li><li>Firebase</li></ul></div>
+    <div><h3>Business tools</h3>
+      <ul class="tags"><li>CRM and CRO platforms</li><li>A/B testing</li><li>Google Analytics, Tag Manager</li><li>JIRA, Confluence, Trello</li><li>Figma, WordPress</li></ul></div>
+  </div>
+  <h3 style="margin:40px 0 14px">Certifications</h3>
+  <ul class="certs">
+    <li>Building with the Claude API</li>
+    <li>AWS Certified AI Practitioner (Early Adopter)</li>
+    <li>Dubai Centre for Artificial Intelligence (DCAI) ‘One Million Prompters’</li>
+    <li>Google Cloud Certified Associate Cloud Engineer</li>
+    <li>AWS Certified Cloud Practitioner</li>
+  </ul>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact</h2>
+  <p>Looking for someone to improve how your support team uses AI, or to handle complex technical escalations? Send me a note.</p>
+  <a class="mail" href="mailto:akshayamrn@gmail.com">akshayamrn@gmail.com</a>
+  <p>Based in Chennai, India. Available across time zones.</p>
+</section>
+
+<footer>© Akshaya Maran. Publication: “High Field Application in Enhancement of Phenolic Compound for Treatment against Obesity”, ICN3IC-21, June 2021.</footer>
+</div>
+</body>
+</html>
